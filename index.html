@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麥光手作烘焙坊 | L'Atelier du Blé — 每日現烤天然酵母麵包</title>
+    <!-- 引入 Google Fonts: 思源宋體 (Noto Serif TC) 與 思源黑體 (Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind 自訂色票與字體設定 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#FAF5EB',
+                            200: '#F3E9D6',
+                            300: '#E8D5B5',
+                        },
+                        wheat: {
+                            400: '#D4A359',
+                            500: '#C28B3B',
+                            600: '#A67028',
+                        },
+                        terracotta: {
+                            500: '#B85D3B',
+                            600: '#9E4A2B',
+                        },
+                        espresso: {
+                            700: '#4A3525',
+                            800: '#362417',
+                            900: '#24170E',
+                        }
+                    },
+                    boxShadow: {
+                        'warm': '0 10px 30px -5px rgba(74, 53, 37, 0.08)',
+                        'warm-lg': '0 20px 40px -10px rgba(74, 53, 37, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂捲動條與微互動過渡 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF5EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A359;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A67028;
+        }
+        .card-hover {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-espresso-800 font-sans antialiased selection:bg-wheat-400 selection:text-white">
+
+    <!-- ==================== 頂部導覽列 (Navigation Bar) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-cream-50/90 backdrop-blur-md border-b border-cream-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 品牌 Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-espresso-800 text-cream-100 flex items-center justify-center shadow-sm group-hover:bg-terracotta-500 transition-colors">
+                        <i data-lucide="wheat" class="w-5 h-5 text-wheat-400 group-hover:text-cream-50 transition-colors"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-espresso-900 block leading-none">麥光手作烘焙</span>
+                        <span class="text-[11px] tracking-[0.2em] text-wheat-600 uppercase font-medium">L'Atelier du Blé</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版導覽連結 -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-espresso-700">
+                    <a href="#story" class="hover:text-terracotta-500 transition-colors py-2">職人理念</a>
+                    <a href="#menu" class="hover:text-terracotta-500 transition-colors py-2">每日出爐菜單</a>
+                    <a href="#schedule" class="hover:text-terracotta-500 transition-colors py-2">出爐時刻表</a>
+                    <a href="#reviews" class="hover:text-terracotta-500 transition-colors py-2">饕客好評</a>
+                    <a href="#visit" class="hover:text-terracotta-500 transition-colors py-2">門市資訊</a>
+                </nav>
+
+                <!-- 右側操作區：預訂購物車與手機選單按鈕 -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-espresso-800 hover:bg-terracotta-500 text-cream-50 px-4 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm active:scale-95">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-wheat-400"></i>
+                        <span class="hidden sm:inline">預訂籃</span>
+                        <span id="cart-badge" class="bg-wheat-500 text-white text-xs font-bold px-2 py-0.5 rounded-full transition-transform">0</span>
+                    </button>
+
+                    <!-- 手機版漢堡選單按鈕 -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-espresso-800 hover:bg-cream-200/60 transition-colors" aria-label="開啟選單">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-6 py-5 space-y-3 shadow-warm">
+            <a href="#story" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-espresso-800 hover:text-terracotta-500">職人理念</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-espresso-800 hover:text-terracotta-500">每日出爐菜單</a>
+            <a href="#schedule" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-espresso-800 hover:text-terracotta-500">出爐時刻表</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-espresso-800 hover:text-terracotta-500">饕客好評</a>
+            <a href="#visit" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-espresso-800 hover:text-terracotta-500">門市資訊</a>
+        </div>
+    </header>
+
+    <!-- ==================== 主視覺區塊 (Hero Section) ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-cream-100 via-cream-50 to-cream-50">
+        <!-- 裝飾背景圓暈 -->
+        <div class="absolute top-20 right-[-10%] w-96 h-96 bg-wheat-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-[-5%] w-80 h-80 bg-terracotta-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- 左側文案 -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-200/80 border border-wheat-400/30 text-espresso-700 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+                        每日清晨 07:30 第一爐準時出爐
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso-900 leading-[1.2] tracking-tight">
+                        以時間低溫發酵，<br>
+                        烘焙出<span class="text-terracotta-500 relative inline-block">麥香的靈魂
+                            <svg class="w-full h-3 absolute -bottom-1 left-0 text-wheat-400/60" viewBox="0 0 200 12" fill="none">
+                                <path d="M2 9C55 3 145 3 198 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-espresso-700/85 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        嚴選法國石磨小麥粉、台灣在地小農蜂蜜與自家培養 12 年魯邦天然酵母。不添加人工改良劑，讓每一口咀嚼都回歸純粹的穀物甘甜。
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso-800 hover:bg-terracotta-500 text-cream-50 font-medium text-base shadow-warm hover:shadow-warm-lg transition-all flex items-center justify-center gap-2">
+                            <span>立即預訂今日麵包</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#schedule" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-800 border border-cream-300 font-medium text-base transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-wheat-600"></i>
+                            <span>查看出爐時刻表</span>
+                        </a>
+                    </div>
+
+                    <!-- 數據亮點 -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-200 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">18<span class="text-base font-normal text-wheat-600">hr</span></p>
+                            <p class="text-xs text-espresso-700/75 mt-0.5">低溫冷藏熟成</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">100<span class="text-base font-normal text-wheat-600">%</span></p>
+                            <p class="text-xs text-espresso-700/75 mt-0.5">天然魯邦菌種</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">0<span class="text-base font-normal text-wheat-600">添加</span></p>
+                            <p class="text-xs text-espresso-700/75 mt-0.5">無人工香精色素</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側主視覺影像拼貼 -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-warm-lg aspect-[4/3] bg-cream-200 border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80"
+                             onerror="this.src='https://placehold.co/800x600/E8D5B5/362417?text=Artisan+Sourdough+Bread'"
+                             alt="剛出爐的手工酸種歐式麵包"
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/40 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-cream-200">Signature Loaf</p>
+                                <p class="font-serif text-lg font-semibold">經典石磨鄉村酸種麵包</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-medium border border-white/30">
+                                每日限量 40 顆
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 浮動小卡 -->
+                    <div class="hidden sm:flex items-center gap-3.5 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-warm border border-cream-200 absolute -bottom-6 -left-6 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-cream-100 flex items-center justify-center text-terracotta-500 shrink-0">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-espresso-900">法國 AOP 認證發酵奶油</p>
+                            <p class="text-xs text-espresso-700/80 mt-0.5">層層摺疊 27 層酥脆可頌工藝</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 職人理念與手作工藝 (Bakery Story) ==================== -->
+    <section id="story" class="py-20 bg-cream-100/70 border-y border-cream-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-[0.2em] text-terracotta-500 uppercase">Our Craftsmanship</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">慢工出細活的烘焙哲學</h2>
+                <p class="text-espresso-700/80 mt-4 text-sm sm:text-base leading-relaxed">
+                    我們相信好的麵包不該被工業化催熟。從培育酵母、揉麵、整形到石板烘烤，每一個環節都順應季節濕度與溫度微調。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 特色 1 -->
+                <div class="bg-cream-50 rounded-3xl p-8 border border-cream-200 shadow-warm card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-wheat-400/20 text-wheat-600 flex items-center justify-center mb-6">
+                        <i data-lucide="sprout" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso-900 mb-3">自養 12 年魯邦天然酵母</h3>
+                    <p class="text-sm text-espresso-700/80 leading-relaxed">
+                        以有機葡萄乾與黑麥粉每日餵養的液態魯邦種，賦予麵包獨特的微酸果香與保濕彈性，不僅風味層次豐富，更溫和好消化。
+                    </p>
+                </div>
+
+                <!-- 特色 2 -->
+                <div class="bg-cream-50 rounded-3xl p-8 border border-cream-200 shadow-warm card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-terracotta-500/15 text-terracotta-500 flex items-center justify-center mb-6">
+                        <i data-lucide="wheat" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso-900 mb-3">法國石磨小麥 × 在地風土</h3>
+                    <p class="text-sm text-espresso-700/80 leading-relaxed">
+                        選用保留完整胚芽與礦物質的法國 T65 石磨麵粉，結合台中大雅小麥、苗栗大湖草莓與屏東可可，連結土地的真實滋味。
+                    </p>
+                </div>
+
+                <!-- 特色 3 -->
+                <div class="bg-cream-50 rounded-3xl p-8 border border-cream-200 shadow-warm card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-espresso-800/10 text-espresso-800 flex items-center justify-center mb-6">
+                        <i data-lucide="flame" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso-900 mb-3">高溫蒸氣石板爐烘焙</h3>
+                    <p class="text-sm text-espresso-700/80 leading-relaxed">
+                        模擬傳統柴燒窯爐的蓄熱特性，高溫瞬間鎖住麵團內部水氣，造就外皮金黃酥脆、內裡濕潤 Q 彈的完美氣孔組織。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 每日精選菜單與分類篩選 (Menu Section) ==================== -->
+    <section id="menu" class="py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-bold tracking-[0.2em] text-terracotta-500 uppercase">Fresh From The Oven</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">每日手作烘焙菜單</h2>
+                    <p class="text-espresso-700/80 mt-2 text-sm sm:text-base">線上預訂保留，門市自取免排隊，出爐後 2 小時內風味最佳。</p>
+                </div>
+
+                <!-- 分類篩選按鈕列 -->
+                <div id="category-filters" class="flex flex-wrap gap-2">
+                    <button onclick="filterProducts('all')" data-cat="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-espresso-800 text-cream-50 shadow-sm">
+                        全部品項
+                    </button>
+                    <button onclick="filterProducts('歐式麵包')" data-cat="歐式麵包" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200">
+                        歐式麵包
+                    </button>
+                    <button onclick="filterProducts('招牌吐司')" data-cat="招牌吐司" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200">
+                        招牌吐司
+                    </button>
+                    <button onclick="filterProducts('甜點塔派')" data-cat="甜點塔派" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200">
+                        甜點塔派
+                    </button>
+                    <button onclick="filterProducts('季節限定')" data-cat="季節限定" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200">
+                        ✨ 季節限定
+                    </button>
+                </div>
+            </div>
+
+            <!-- 商品卡片網格 (由 JS 動態渲染) -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+                <!-- 商品項目將透過 JavaScript 動態插入 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 每日出爐時刻表 (Daily Baking Schedule) ==================== -->
+    <section id="schedule" class="py-20 bg-espresso-900 text-cream-100 relative overflow-hidden">
+        <!-- 裝飾背景圖騰 -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#D4A359 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold tracking-[0.2em] text-wheat-400 uppercase">Baking Timetable</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">每日新鮮出爐時刻表</h2>
+                <p class="text-cream-200/80 mt-3 text-sm sm:text-base">
+                    跟著香氣走進店裡！掌握不同品項的最佳出爐時間，品嚐剛離開烤爐的酥脆與溫熱。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 時段 1 -->
+                <div class="bg-espresso-800/80 border border-wheat-400/20 rounded-3xl p-6 backdrop-blur-sm hover:border-wheat-400/50 transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-serif text-2xl font-bold text-wheat-400">07:30</span>
+                        <span class="px-3 py-1 rounded-full bg-wheat-500/20 text-wheat-400 text-xs font-medium">晨間第一爐</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-2">經典可頌與維也納系列</h3>
+                    <ul class="text-sm text-cream-200/80 space-y-1.5">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>法國 AOP 原味可頌</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>海鹽奶油捲（鹽可頌）</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>楓糖核桃丹麥酥</li>
+                    </ul>
+                </div>
+
+                <!-- 時段 2 -->
+                <div class="bg-espresso-800/80 border border-wheat-400/20 rounded-3xl p-6 backdrop-blur-sm hover:border-wheat-400/50 transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-serif text-2xl font-bold text-wheat-400">10:30</span>
+                        <span class="px-3 py-1 rounded-full bg-terracotta-500/30 text-cream-100 text-xs font-medium">人氣焦點</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-2">職人酸種與歐式硬麵包</h3>
+                    <ul class="text-sm text-cream-200/80 space-y-1.5">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>經典石磨鄉村酸種</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>無花果核桃黑麥麵包</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>傳統長棍法國麵包</li>
+                    </ul>
+                </div>
+
+                <!-- 時段 3 -->
+                <div class="bg-espresso-800/80 border border-wheat-400/20 rounded-3xl p-6 backdrop-blur-sm hover:border-wheat-400/50 transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-serif text-2xl font-bold text-wheat-400">13:30</span>
+                        <span class="px-3 py-1 rounded-full bg-wheat-500/20 text-wheat-400 text-xs font-medium">午後茶點</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-2">生吐司與法式常溫甜點</h3>
+                    <ul class="text-sm text-cream-200/80 space-y-1.5">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>北海道十勝生吐司</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>波爾多香草可麗露</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>焦糖海鹽肉桂捲</li>
+                    </ul>
+                </div>
+
+                <!-- 時段 4 -->
+                <div class="bg-espresso-800/80 border border-wheat-400/20 rounded-3xl p-6 backdrop-blur-sm hover:border-wheat-400/50 transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-serif text-2xl font-bold text-wheat-400">16:00</span>
+                        <span class="px-3 py-1 rounded-full bg-wheat-500/20 text-wheat-400 text-xs font-medium">下班加碼</span>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-2">鹹派與晚間餐桌麵包</h3>
+                    <ul class="text-sm text-cream-200/80 space-y-1.5">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>迷迭香海鹽佛卡夏</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>野菇培根法式鹹派</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wheat-400"></span>明太子法國軟法</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 饕客真實好評 (Customer Reviews) ==================== -->
+    <section id="reviews" class="py-20 bg-cream-100/60 border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold tracking-[0.2em] text-terracotta-500 uppercase">Testimonials</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">來自麵包愛好者的回饋</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 評價 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-warm border border-cream-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-wheat-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-espresso-700 text-sm leading-relaxed italic">
+                            「吃過這麼多間歐式麵包店，麥光的鄉村酸種真的是心頭好！回烤後外皮脆到會掉渣，裡面卻像麻糬一樣濕潤有彈性，單吃就能感受到淡淡的果酸與小麥甜味。」
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-cream-100">
+                        <div class="w-10 h-10 rounded-full bg-cream-200 flex items-center justify-center font-serif font-bold text-espresso-800">林</div>
+                        <div>
+                            <p class="text-sm font-bold text-espresso-900">林小姐 · 咖啡館主理人</p>
+                            <p class="text-xs text-espresso-700/60">回購超過 20 次</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 評價 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-warm border border-cream-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-wheat-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-espresso-700 text-sm leading-relaxed italic">
+                            「海鹽奶油捲底部煎得金黃酥脆，咬下去奶油香氣瞬間在嘴裡化開卻完全不膩口！小朋友每天早上都指定要吃他們家的北海道生吐司，線上先預訂超方便。」
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-cream-100">
+                        <div class="w-10 h-10 rounded-full bg-cream-200 flex items-center justify-center font-serif font-bold text-espresso-800">陳</div>
+                        <div>
+                            <p class="text-sm font-bold text-espresso-900">陳先生 · 在地居民</p>
+                            <p class="text-xs text-espresso-700/60">Google 評論 5 星推薦</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 評價 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-warm border border-cream-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-wheat-500 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-espresso-700 text-sm leading-relaxed italic">
+                            「可麗露外殼焦脆帶著微苦的蜂蠟香，內餡充滿馬達加斯加香草籽的蛋奶香，水準完全不輸巴黎名店！店內木質調空間也非常溫馨療癒。」
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-cream-100">
+                        <div class="w-10 h-10 rounded-full bg-cream-200 flex items-center justify-center font-serif font-bold text-espresso-800">張</div>
+                        <div>
+                            <p class="text-sm font-bold text-espresso-900">張雅婷 · 美食專欄作家</p>
+                            <p class="text-xs text-espresso-700/60">甜點塔派愛好者</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 門市資訊與交通位置 (Store Info & Visit) ==================== -->
+    <section id="visit" class="py-24 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-warm-lg border border-cream-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- 左側店面氛圍照 -->
+                <div class="lg:col-span-5 relative min-h-[300px] bg-cream-200">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80"
+                         onerror="this.src='https://placehold.co/600x800/E8D5B5/362417?text=Bakery+Storefront'"
+                         alt="麥光手作烘焙坊門市陳列"
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/60 via-transparent to-transparent flex items-end p-8">
+                        <div class="text-white">
+                            <p class="font-serif text-2xl font-bold">台中勤美旗艦店</p>
+                            <p class="text-sm text-cream-200 mt-1">歡迎來店感受剛出爐的麵包溫度</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側詳細營業資訊 -->
+                <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between space-y-8">
+                    <div>
+                        <span class="text-xs font-bold tracking-[0.2em] text-terracotta-500 uppercase">Visit Us</span>
+                        <h2 class="font-serif text-3xl font-bold text-espresso-900 mt-2">門市營業與取貨資訊</h2>
+                        <p class="text-sm text-espresso-700/80 mt-2">提供內用精品手沖咖啡搭配現烤麵包，亦歡迎企業茶點與節慶禮盒客製洽詢。</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream-100 text-terracotta-500 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900 text-sm">門市地址</h4>
+                                <p class="text-sm text-espresso-700/85 mt-1">台中市西區公益路 155 巷 18 號<br><span class="text-xs text-wheat-600">（近勤美誠品綠園道步行 3 分鐘）</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream-100 text-terracotta-500 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900 text-sm">營業時間</h4>
+                                <p class="text-sm text-espresso-700/85 mt-1">週二至週日 07:30 – 20:30<br><span class="text-xs text-terracotta-500 font-medium">每週一公休（養護酵母日）</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream-100 text-terracotta-500 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900 text-sm">預訂專線</h4>
+                                <p class="text-sm text-espresso-700/85 mt-1">(04) 2301-8899<br><span class="text-xs text-espresso-700/60">大量團購請提前 3 日聯繫</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream-100 text-terracotta-500 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-espresso-900 text-sm">環保自備優惠</h4>
+                                <p class="text-sm text-espresso-700/85 mt-1">自備麵包保鮮袋或保鮮盒<br><span class="text-xs text-wheat-600 font-medium">單筆消費享現折 NT$ 5 優惠</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-cream-200 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <button onclick="copyAddress()" class="px-5 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-espresso-800 text-sm font-medium transition-colors flex items-center gap-2">
+                                <i data-lucide="copy" class="w-4 h-4 text-wheat-600"></i>
+                                <span>複製門市地址</span>
+                            </button>
+                            <a href="https://maps.google.com/?q=台中市西區公益路155巷" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-espresso-800 hover:bg-terracotta-500 text-cream-50 text-sm font-medium transition-colors flex items-center gap-2">
+                                <i data-lucide="navigation" class="w-4 h-4"></i>
+                                <span>開啟 Google 地圖</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 頁尾 (Footer) ==================== -->
+    <footer class="bg-espresso-900 text-cream-200/80 py-14 border-t border-espresso-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-10 border-b border-espresso-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-espresso-800 flex items-center justify-center">
+                        <i data-lucide="wheat" class="w-5 h-5 text-wheat-400"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-white block">麥光手作烘焙坊</span>
+                        <span class="text-xs text-wheat-400 tracking-widest">L'ATELIER DU BLÉ · ARTISAN BAKERY</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#story" class="hover:text-wheat-400 transition-colors">職人理念</a>
+                    <a href="#menu" class="hover:text-wheat-400 transition-colors">烘焙菜單</a>
+                    <a href="#schedule" class="hover:text-wheat-400 transition-colors">出爐時間</a>
+                    <a href="#visit" class="hover:text-wheat-400 transition-colors">門市位置</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#visit" aria-label="Instagram" class="w-10 h-10 rounded-full bg-espresso-800 hover:bg-wheat-500 hover:text-white flex items-center justify-center transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#visit" aria-label="Facebook" class="w-10 h-10 rounded-full bg-espresso-800 hover:bg-wheat-500 hover:text-white flex items-center justify-center transition-colors">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-cream-200/50 gap-4">
+                <p>&copy; 2026 麥光手作烘焙坊 L'Atelier du Blé. All rights reserved.</p>
+                <p>每日新鮮現烤 · 建議當日享用或冷凍保存</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 互動式側邊預訂購物車抽屜 (Cart Drawer) ==================== -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-espresso-900/50 backdrop-blur-xs z-50 hidden transition-opacity opacity-0"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        <!-- 抽屜標題列 -->
+        <div class="p-6 bg-cream-100 border-b border-cream-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-terracotta-500"></i>
+                <h3 class="font-serif text-xl font-bold text-espresso-900">今日麵包預訂籃</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-cream-200 text-espresso-700 transition-colors" aria-label="關閉購物車">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- 購物車商品清單 -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- 內容由 JS 動態渲染 -->
+        </div>
+
+        <!-- 底部結帳區 -->
+        <div class="p-6 bg-white border-t border-cream-200 space-y-4">
+            <div class="flex items-center justify-between text-sm text-espresso-700">
+                <span>預訂品項總數</span>
+                <span id="cart-total-count" class="font-medium">0 件</span>
+            </div>
+            <div class="flex items-center justify-between text-lg font-bold text-espresso-900">
+                <span>預訂總金額</span>
+                <span id="cart-total-price" class="font-serif text-2xl text-terracotta-500">NT$ 0</span>
+            </div>
+            <button id="checkout-btn" onclick="openCheckoutModal()" disabled class="w-full py-4 rounded-full bg-espresso-800 hover:bg-terracotta-500 disabled:bg-cream-300 disabled:cursor-not-allowed text-white font-medium text-base shadow-warm transition-all flex items-center justify-center gap-2">
+                <span>填寫自取時間與送出預訂</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== 預訂結帳彈窗 (Checkout Modal) ==================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-900/60 backdrop-blur-xs">
+        <div class="bg-cream-50 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-cream-200 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 p-2 rounded-full hover:bg-cream-200 text-espresso-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="text-xs font-bold tracking-widest text-terracotta-500 uppercase">Store Pickup Reservation</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso-900 mt-1">確認門市自取預訂</h3>
+                <p class="text-xs text-espresso-700/75 mt-1">我們將於您指定的時段前為您新鮮包裝保留，到店付款即可。</p>
+            </div>
+
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-espresso-800 mb-1">取貨人姓名 *</label>
+                    <input type="text" id="customer-name" required placeholder="例如：王小明" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:outline-none focus:border-wheat-500 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-espresso-800 mb-1">聯絡手機號碼 *</label>
+                    <input type="tel" id="customer-phone" required placeholder="例如：0912-345-678" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:outline-none focus:border-wheat-500 text-sm">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-espresso-800 mb-1">預計取貨時段 *</label>
+                        <select id="pickup-time" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:outline-none focus:border-wheat-500 text-sm">
+                            <option value="11:00 - 12:00">11:00 - 12:00（早午餐時段）</option>
+                            <option value="14:00 - 16:00" selected>14:00 - 16:00（全品項最齊全）</option>
+                            <option value="17:00 - 19:30">17:00 - 19:30（下班順路取貨）</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-espresso-800 mb-1">吐司 / 歐包代切服務</label>
+                        <select id="slice-option" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:outline-none focus:border-wheat-500 text-sm">
+                            <option value="不切（保留完整水分）">不切（保留完整水分）</option>
+                            <option value="厚切（約 2.5 cm）">厚切（約 2.5 cm）</option>
+                            <option value="薄切（約 1.5 cm）">薄切（約 1.5 cm）</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-espresso-800 mb-1">備註需求（選填）</label>
+                    <textarea id="order-note" rows="2" placeholder="例如：自備環保袋、需要紙袋分裝..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-300 focus:outline-none focus:border-wheat-500 text-sm"></textarea>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-cream-100 border border-cream-200 flex items-center justify-between">
+                    <span class="text-sm font-medium text-espresso-800">門市取貨應付總額</span>
+                    <span id="modal-total-amount" class="font-serif text-xl font-bold text-terracotta-500">NT$ 0</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-espresso-800 hover:bg-terracotta-500 text-white font-medium text-base shadow-warm transition-all">
+                    確認送出預訂單
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 提示訊息框 (Toast Notification - 取代 alert) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-espresso-900 text-cream-50 px-6 py-3.5 rounded-full shadow-warm-lg flex items-center gap-3 border border-wheat-400/30">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-wheat-400 shrink-0"></i>
+            <span id="toast-message" class="text-sm font-medium">已加入預訂籃</span>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript 互動邏輯 ==================== -->
+    <script>
+        // 1. 烘焙坊精選商品資料庫
+        const products = [
+            {
+                id: 1,
+                name: '經典石磨鄉村酸種',
+                category: '歐式麵包',
+                price: 165,
+                tag: '鎮店招牌',
+                bakeTime: '10:30 出爐',
+                desc: '18小時低溫發酵，法國T65石磨小麥與12年魯邦種交織出迷人果酸與麥香。',
+                image: 'https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                name: '法國 AOP 原味可頌',
+                category: '甜點塔派',
+                price: 75,
+                tag: '每日秒殺',
+                bakeTime: '07:30 出爐',
+                desc: '嚴選夏朗德-普瓦圖 AOP 發酵奶油，27層酥脆蜂巢組織，奶香濃郁而不膩。',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3,
+                name: '北海道十勝生吐司',
+                category: '招牌吐司',
+                price: 180,
+                tag: '回購冠軍',
+                bakeTime: '13:30 出爐',
+                desc: '添加北海道四葉鮮奶油與台灣龍眼蜜，連吐司邊都柔軟細緻，手撕即食最享受。',
+                image: 'https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4,
+                name: '海鹽奶油捲（鹽可頌）',
+                category: '歐式麵包',
+                price: 55,
+                tag: '人氣熱銷',
+                bakeTime: '07:30 出爐',
+                desc: '法國鹽之花點綴於金黃酥脆表皮，內層包覆有鹽發酵奶油，鹹香交融。',
+                image: 'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 5,
+                name: '波爾多香草可麗露',
+                category: '甜點塔派',
+                price: 85,
+                tag: '限量手作',
+                bakeTime: '13:30 出爐',
+                desc: '銅模高溫烘烤出焦脆琥珀色外殼，內餡充滿馬達加斯加香草莢與蘭姆酒香氣。',
+                image: 'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 6,
+                name: '無花果核桃黑麥歐包',
+                category: '歐式麵包',
+                price: 150,
+                tag: '健康首選',
+                bakeTime: '10:30 出爐',
+                desc: '紅酒漬土耳其無花果乾搭配低溫烘焙加州核桃，越嚼越香的豐富層次。',
+                image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 7,
+                name: '栗子蒙布朗丹麥塔',
+                category: '季節限定',
+                price: 145,
+                tag: '冬季限定',
+                bakeTime: '13:30 出爐',
+                desc: '酥脆千層丹麥底搭配法國糖漬栗子泥與鮮奶油，濃厚秋冬季限定風味。',
+                image: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 8,
+                name: '京都宇治抹茶紅豆吐司',
+                category: '招牌吐司',
+                price: 210,
+                tag: '職人推薦',
+                bakeTime: '13:30 出爐',
+                desc: '丸久小山園若竹抹茶粉揉入麵團，捲入蜜漬屏東萬丹紅豆，茶韻甘醇。',
+                image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // 購物車狀態
+        let cart = [];
+        let currentCategory = 'all';
+        let toastTimeout = null;
+
+        // 2. 渲染商品列表
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = category === 'all'
+                ? products
+                : products.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-warm card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-cream-200">
+                            <img src="${product.image}"
+                                 onerror="this.src='https://placehold.co/600x450/E8D5B5/362417?text=${encodeURIComponent(product.name)}'"
+                                 alt="${product.name}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso-900/80 backdrop-blur-xs text-cream-50 text-xs font-medium">
+                                ${product.tag}
+                            </span>
+                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-espresso-800 text-[11px] font-medium flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3 text-terracotta-500"></i>
+                                ${product.bakeTime}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-medium text-wheat-600">${product.category}</span>
+                            <h3 class="font-serif text-lg font-bold text-espresso-900 mt-0.5 group-hover:text-terracotta-500 transition-colors">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-espresso-700/75 mt-2 line-clamp-2 leading-relaxed">
+                                ${product.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-cream-100">
+                        <div>
+                            <span class="text-xs text-espresso-700/60">NT$</span>
+                            <span class="font-serif text-xl font-bold text-espresso-900">${product.price}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id})"
+                                class="px-4 py-2 rounded-full bg-cream-100 hover:bg-espresso-800 text-espresso-800 hover:text-cream-50 text-xs font-bold transition-all flex items-center gap-1.5 active:scale-95">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>加入預訂</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // 3. 分類篩選切換
+        function filterProducts(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-espresso-800 text-cream-50 shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-cream-100 text-espresso-700 hover:bg-cream-200';
+                }
+            });
+            renderProducts(category);
+        }
+
+        // 4. 購物車管理功能
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`已將「${product.name}」加入預訂籃`);
+        }
+
+        function updateQuantity(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalCountEl = document.getElementById('cart-total-count');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            totalCountEl.textContent = `${totalItems} 件`;
+            totalPriceEl.textContent = `NT$ ${totalPrice.toLocaleString()}`;
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-espresso-700/60">
+                        <div class="w-16 h-16 rounded-full bg-cream-200/70 flex items-center justify-center mb-4">
+                            <i data-lucide="croissant" class="w-8 h-8 text-wheat-600"></i>
+                        </div>
+                        <p class="font-serif text-lg font-medium text-espresso-800">預訂籃目前是空的</p>
+                        <p class="text-xs mt-1 max-w-[220px]">快去挑選剛出爐的酸種麵包或可頌，為明天早餐做準備吧！</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-2xl border border-cream-200 shadow-xs">
+                        <img src="${item.image}"
+                             onerror="this.src='https://placehold.co/120x120/E8D5B5/362417?text=Bread'"
+                             alt="${item.name}"
+                             class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif text-sm font-bold text-espresso-900 truncate">${item.name}</h4>
+                            <p class="text-xs text-wheat-600 font-medium mt-0.5">NT$ ${item.price} / 份</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-espresso-800 transition-colors" aria-label="減少數量">
+                                    <i data-lucide="minus" class="w-3 h-3"></i>
+                                </button>
+                                <span class="text-xs font-bold w-6 text-center">${item.qty}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-espresso-800 transition-colors" aria-label="增加數量">
+                                    <i data-lucide="plus" class="w-3 h-3"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-serif text-sm font-bold text-espresso-900">NT$ ${(item.price * item.qty).toLocaleString()}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        // 5. 開關側邊購物車抽屜
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                backdrop.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // 6. 手機版選單開關
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 7. 結帳預訂彈窗控制
+        function openCheckoutModal() {
+            toggleCart(false);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('modal-total-amount').textContent = `NT$ ${totalPrice.toLocaleString()}`;
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const time = document.getElementById('pickup-time').value;
+
+            // 清空購物車並關閉視窗
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+            document.getElementById('checkout-form').reset();
+
+            showToast(`感謝 ${name}！預訂已成立，請於今日 ${time} 至門市取貨`);
+        }
+
+        // 8. 複製地址 (相容 iframe 環境)
+        function copyAddress() {
+            const addressText = '台中市西區公益路 155 巷 18 號';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = addressText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製門市地址：台中市西區公益路 155 巷 18 號');
+            } catch (err) {
+                showToast('門市地址：台中市西區公益路 155 巷 18 號');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 9. 自訂訊息提示框 (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            if (toastTimeout) clearTimeout(toastTimeout);
+
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3200);
+        }
+
+        // 初始化頁面
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
