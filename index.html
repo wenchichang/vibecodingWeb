@@ -23,24 +23,24 @@
                     },
                     colors: {
                         cream: {
-                            50: '#FDFBF7',
-                            100: '#FAF5EB',
-                            200: '#F3E9D6',
-                            300: '#E8D5B5',
+                            50: '#F8FCFC',
+                            100: '#EDF8F7',
+                            200: '#D8EFEA',
+                            300: '#A8D9D2',
                         },
                         wheat: {
-                            400: '#D4A359',
-                            500: '#C28B3B',
-                            600: '#A67028',
+                            400: '#67C5C0',
+                            500: '#27A9A5',
+                            600: '#16817F',
                         },
                         terracotta: {
-                            500: '#B85D3B',
-                            600: '#9E4A2B',
+                            500: '#F49A7A',
+                            600: '#DC7A5A',
                         },
                         espresso: {
-                            700: '#4A3525',
-                            800: '#362417',
-                            900: '#24170E',
+                            700: '#315A70',
+                            800: '#164B66',
+                            900: '#07364A',
                         }
                     },
                     boxShadow: {
@@ -57,20 +57,35 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #FAF5EB;
+            background: #EDF8F7;
         }
         ::-webkit-scrollbar-thumb {
-            background: #D4A359;
+            background: #67C5C0;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #A67028;
+            background: #16817F;
         }
         .card-hover {
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .card-hover:hover {
             transform: translateY(-6px);
+        }
+        body {
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(103, 197, 192, 0.08), transparent 22rem),
+                radial-gradient(circle at 90% 35%, rgba(244, 154, 122, 0.07), transparent 20rem);
+        }
+        .ocean-wave {
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(103, 197, 192, 0.22) 0 18%, transparent 19%) 0 12px / 180px 34px repeat-x,
+                linear-gradient(180deg, transparent 0 62%, rgba(103, 197, 192, 0.10) 62%);
+        }
+        section[id="schedule"] {
+            background:
+                radial-gradient(circle at 12% 20%, rgba(103, 197, 192, 0.14), transparent 16rem),
+                linear-gradient(145deg, #07364A 0%, #0B4A68 100%) !important;
         }
     </style>
 </head>
@@ -83,7 +98,7 @@
                 <!-- 品牌 Logo -->
                 <a href="#" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 rounded-full bg-espresso-800 text-cream-100 flex items-center justify-center shadow-sm group-hover:bg-terracotta-500 transition-colors">
-                        <i data-lucide="wheat" class="w-5 h-5 text-wheat-400 group-hover:text-cream-50 transition-colors"></i>
+                        <i data-lucide="waves" class="w-5 h-5 text-wheat-400 group-hover:text-cream-50 transition-colors"></i>
                     </div>
                     <div>
                         <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-espresso-900 block leading-none">麥光手作烘焙</span>
@@ -127,7 +142,7 @@
     </header>
 
     <!-- ==================== 主視覺區塊 (Hero Section) ==================== -->
-    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-cream-100 via-cream-50 to-cream-50">
+    <section class="ocean-wave relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-gradient-to-b from-cream-100 via-cream-50 to-cream-50">
         <!-- 裝飾背景圓暈 -->
         <div class="absolute top-20 right-[-10%] w-96 h-96 bg-wheat-400/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-10 left-[-5%] w-80 h-80 bg-terracotta-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -141,8 +156,8 @@
                         每日清晨 07:30 第一爐準時出爐
                     </div>
                     <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso-900 leading-[1.2] tracking-tight">
-                        以時間低溫發酵，<br>
-                        烘焙出<span class="text-terracotta-500 relative inline-block">麥香的靈魂
+                        迎著海風慢慢發酵，<br>
+                        烘焙出<span class="text-terracotta-500 relative inline-block">陽光的滋味
                             <svg class="w-full h-3 absolute -bottom-1 left-0 text-wheat-400/60" viewBox="0 0 200 12" fill="none">
                                 <path d="M2 9C55 3 145 3 198 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
                             </svg>
@@ -182,15 +197,15 @@
                 <!-- 右側主視覺影像拼貼 -->
                 <div class="lg:col-span-6 relative">
                     <div class="relative rounded-3xl overflow-hidden shadow-warm-lg aspect-[4/3] bg-cream-200 border-4 border-white">
-                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80"
-                             onerror="this.src='https://placehold.co/800x600/E8D5B5/362417?text=Artisan+Sourdough+Bread'"
-                             alt="剛出爐的手工酸種歐式麵包"
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=82"
+                             onerror="this.src='https://placehold.co/800x600/EDF8F7/07364A?text=Ocean+Coast'"
+                             alt="蔚藍海岸與潔淨沙灘"
                              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/40 via-transparent to-transparent"></div>
                         <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
                             <div>
-                                <p class="text-xs uppercase tracking-widest text-cream-200">Signature Loaf</p>
-                                <p class="font-serif text-lg font-semibold">經典石磨鄉村酸種麵包</p>
+                                <p class="text-xs uppercase tracking-widest text-cream-200">Coastal Morning</p>
+                                <p class="font-serif text-lg font-semibold">海風晨光 · 經典手作麵包</p>
                             </div>
                             <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-medium border border-white/30">
                                 每日限量 40 顆
@@ -301,7 +316,7 @@
     <!-- ==================== 每日出爐時刻表 (Daily Baking Schedule) ==================== -->
     <section id="schedule" class="py-20 bg-espresso-900 text-cream-100 relative overflow-hidden">
         <!-- 裝飾背景圖騰 -->
-        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#D4A359 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#67C5C0 1px, transparent 1px); background-size: 24px 24px;"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="text-center max-w-2xl mx-auto mb-14">
@@ -459,14 +474,14 @@
             <div class="bg-white rounded-3xl shadow-warm-lg border border-cream-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
                 <!-- 左側店面氛圍照 -->
                 <div class="lg:col-span-5 relative min-h-[300px] bg-cream-200">
-                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80"
-                         onerror="this.src='https://placehold.co/600x800/E8D5B5/362417?text=Bakery+Storefront'"
-                         alt="麥光手作烘焙坊門市陳列"
+                    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=82"
+                         onerror="this.src='https://placehold.co/600x800/D8EFEA/07364A?text=Coastal+Store'"
+                         alt="蔚藍海洋與波光"
                          class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/60 via-transparent to-transparent flex items-end p-8">
                         <div class="text-white">
-                            <p class="font-serif text-2xl font-bold">台中勤美旗艦店</p>
-                            <p class="text-sm text-cream-200 mt-1">歡迎來店感受剛出爐的麵包溫度</p>
+                            <p class="font-serif text-2xl font-bold">台中海岸風旗艦店</p>
+                            <p class="text-sm text-cream-200 mt-1">歡迎來店感受海風般清爽的烘焙時光</p>
                         </div>
                     </div>
                 </div>
@@ -544,7 +559,7 @@
             <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-10 border-b border-espresso-800">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-full bg-espresso-800 flex items-center justify-center">
-                        <i data-lucide="wheat" class="w-5 h-5 text-wheat-400"></i>
+                        <i data-lucide="waves" class="w-5 h-5 text-wheat-400"></i>
                     </div>
                     <div>
                         <span class="font-serif text-xl font-bold text-white block">麥光手作烘焙坊</span>
